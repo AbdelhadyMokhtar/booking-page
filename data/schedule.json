@@ -1,0 +1,27 @@
+{
+  "slotStepMinutes": 30,
+  "leadTimeMinutes": 120,
+  "bookingWindowDays": 21,
+  "workingHours": {
+    "sat": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "sun": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "mon": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "tue": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "wed": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "thu": [["10:00", "14:00"], ["17:00", "21:00"]],
+    "fri": []
+  },
+  "closedWeekdays": ["fri"],
+  "closedDates": ["2027-01-07", "2027-01-25"],
+  "booked": [
+    { "inDays": 0, "time": "10:00", "duration": 30, "note": "مريض مسجل" },
+    { "inDays": 0, "time": "17:00", "duration": 60, "note": "تبييض" },
+    { "inDays": 1, "time": "11:30", "duration": 45, "note": "حشو" },
+    { "inDays": 1, "time": "18:00", "duration": 90, "note": "علاج عصب" },
+    { "inDays": 2, "time": "10:30", "duration": 45, "note": "تنظيف جير" },
+    { "inDays": 2, "time": "19:00", "duration": 30, "note": "خلع" },
+    { "inDays": 3, "time": "12:00", "duration": 60, "note": "تبييض" },
+    { "inDays": 4, "time": "17:30", "duration": 45, "note": "حشو" },
+    { "inDays": 6, "time": "11:00", "duration": 90, "note": "علاج عصب" }
+  ]
+}
