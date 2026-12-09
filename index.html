@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>حجز ميعاد · عيادة النور للأسنان</title>
+<meta name="description" content="احجز ميعادك في عيادة النور للأسنان: اختار الخدمة، شوف المواعيد المتاحة فعليًا، وابعت طلبك على واتساب في خطوتين." />
+<meta name="theme-color" content="#0c0b0a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="حجز ميعاد · عيادة النور للأسنان" />
+<meta property="og:description" content="اختار الخدمة واليوم والميعاد، وابعت طلب الحجز على واتساب." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0b0a'/%3E%3Cpath d='M32 15c-4.6 0-6 2.3-9.3 2.3-3 0-5.2 2.6-5.2 6.4 0 4.6 2 6.8 3.2 11.2 1 3.7 1 10.1 3.6 10.1 2.4 0 2.6-5.4 3.6-8.4.7-2.1 1.6-3 4.1-3s3.4.9 4.1 3c1 3 1.2 8.4 3.6 8.4 2.6 0 2.6-6.4 3.6-10.1 1.2-4.4 3.2-6.6 3.2-11.2 0-3.8-2.2-6.4-5.2-6.4C38 17.3 36.6 15 32 15Z' fill='none' stroke='%23e9b95e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<script>
+  /* نبدأ تحميل البيانات بدري، قبل ما الصفحة تخلص */
+  window.__bookingData = Promise.all([
+    fetch("data/services.json").then(function (r) {
+      if (!r.ok) throw new Error("services.json: " + r.status);
+      return r.json();
+    }),
+    fetch("data/schedule.json").then(function (r) {
+      if (!r.ok) throw new Error("schedule.json: " + r.status);
+      return r.json();
+    })
+  ]);
+</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 4.4c-1.7 0-2.2.85-3.4.85-1.1 0-1.9.95-1.9 2.35 0 1.7.73 2.5 1.17 4.1.37 1.36.37 3.7 1.32 3.7.88 0 .95-1.98 1.32-3.08.26-.77.6-1.1 1.5-1.1s1.25.33 1.5 1.1c.37 1.1.44 3.08 1.32 3.08.95 0 .95-2.34 1.32-3.7.44-1.6 1.17-2.4 1.17-4.1 0-1.4-.8-2.35-1.9-2.35-1.2 0-1.7-.85-3.4-.85Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 4.6l1.7 4.1 4.1 1.7-4.1 1.7L11 16.2 9.3 12.1 5.2 10.4l4.1-1.7Z"/><path d="M17.6 15.4l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7Z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M15.6 4.4l4 4-7.3 7.3-4-4Z"/><path d="M8.3 11.7l-2.6 2.6c-1 1-1 2.6 0 3.6s2.6 1 3.6 0l2.6-2.6"/><path d="M6.2 4.6l3.2 3.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v2.2M12 18.6v2.2M4.9 12H2.7M21.3 12h-2.2M6.6 6.6L5 5M19 19l-1.6-1.6M6.6 17.4L5 19M19 5l-1.6 1.6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 4.2c2.9 3.3 4.6 5.6 4.6 8.1a4.6 4.6 0 0 1-9.2 0c0-2.5 1.7-4.8 4.6-8.1Z"/><path d="M10.2 13.4a2.1 2.1 0 0 0 2.1 2.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.9l6.2 2.3v5.1c0 3.7-2.5 6.4-6.2 7.9-3.7-1.5-6.2-4.2-6.2-7.9V6.2Z"/><path d="M9.2 11.8l2 2 3.6-3.9"/></symbol>
+  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M5.4 7.6v8.8M18.6 7.6v8.8M5.4 12h13.2"/><rect x="7.9" y="9.8" width="4.2" height="4.4" rx="1.2"/><rect x="13.9" y="9.8" width="4.2" height="4.4" rx="1.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6c0 4.2-3.8 7.6-8.5 7.6-1 0-2-.15-2.9-.43L4 20.5l1.3-3.5c-1.1-1.4-1.8-3.2-1.8-5.4C3.5 7.4 7.3 4 12 4s8.5 3.4 8.5 7.6Z"/><path d="M8.9 9.7c.2 2.3 2.2 4.3 4.6 4.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.8" y="5.4" width="16.4" height="14.4" rx="3"/><path d="M8.2 3.6v3.2M15.8 3.6v3.2M3.8 10.2h16.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.6l4.2 4.2 8.8-9.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.6"/><path d="M5 20c.9-3.6 3.6-5.4 7-5.4s6.1 1.8 7 5.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.6 4.5h2.2l1.4 3.6-2 1.3a10.6 10.6 0 0 0 5.4 5.4l1.3-2 3.6 1.4v2.2c0 1.4-1.1 2.5-2.5 2.5A14.2 14.2 0 0 1 5.1 7c0-1.4 1.1-2.5 2.5-2.5Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9.5 6 15 12l-5.5 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9v.2"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-mark" id="logo" aria-hidden="true"><svg class="i brand-ico"><use href="#i-tooth"/></svg></div>
+      <div class="brand-text">
+        <h1 id="bizName">احجز ميعادك</h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+    </div>
+    <ul class="meta" id="meta"></ul>
+  </div>
+</header>
+
+<main class="page" id="page">
+  <div class="skeleton" id="skeleton" aria-hidden="true">
+    <div class="sk-line"></div>
+    <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+  </div>
+
+  <p class="load-error" id="loadError" hidden>
+    الصفحة مش قادرة تحمّل المواعيد. اتأكد من اتصالك وجرّب تاني.
+    <button type="button" class="retry" onclick="location.reload()">جرّب تاني</button>
+  </p>
+
+  <div id="app" hidden>
+    <ol class="steps" id="steps" aria-label="خطوات الحجز">
+      <li class="step-dot" data-step="1"><b>١</b><span>الخدمة</span></li>
+      <li class="step-dot" data-step="2"><b>٢</b><span>الميعاد</span></li>
+      <li class="step-dot" data-step="3"><b>٣</b><span>بياناتك</span></li>
+    </ol>
+
+    <section class="panel" id="panelService" aria-labelledby="hService">
+      <header class="panel-head">
+        <span class="panel-n" aria-hidden="true">١</span>
+        <h2 id="hService">اختار الخدمة</h2>
+        <span class="panel-note" id="svcNote"></span>
+      </header>
+      <div class="services" id="services"></div>
+    </section>
+
+    <section class="panel" id="panelWhen" aria-labelledby="hWhen" hidden>
+      <header class="panel-head">
+        <span class="panel-n" aria-hidden="true">٢</span>
+        <h2 id="hWhen">اختار اليوم والميعاد</h2>
+        <button class="link" id="changeSvc" type="button">تغيير الخدمة</button>
+      </header>
+      <p class="hint" id="whenHint"></p>
+      <div class="days-wrap">
+        <div class="days" id="days" role="group" aria-label="أيام الأسبوع الجاي"></div>
+      </div>
+      <p class="empty" id="daysEmpty" hidden>مفيش أيام متاحة في الفترة الجاية. كلّمنا على واتساب.</p>
+      <div class="slots-wrap" id="slotsWrap" hidden>
+        <h3 class="sub">المواعيد المتاحة <span class="sub-day" id="slotsDay"></span></h3>
+        <div class="slots-body" id="slots" role="group" aria-label="المواعيد المتاحة"></div>
+        <p class="empty" id="slotsEmpty" hidden>اليوم ده امتلأ. اختار يوم تاني.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panelWho" aria-labelledby="hWho" hidden>
+      <header class="panel-head">
+        <span class="panel-n" aria-hidden="true">٣</span>
+        <h2 id="hWho">بياناتك</h2>
+        <button class="link" id="changeTime" type="button">تغيير الميعاد</button>
+      </header>
+
+      <ul class="review" id="review"></ul>
+
+      <div class="fields">
+        <label class="field">
+          <span class="field-lbl">الاسم</span>
+          <span class="field-box">
+            <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+            <input id="name" type="text" name="name" autocomplete="name" enterkeyhint="next" placeholder="اسمك زي ما تحب نناديك" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-lbl">رقم الموبايل (واتساب)</span>
+          <span class="field-box">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            <input id="phone" type="tel" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="01xxxxxxxxx" />
+          </span>
+        </label>
+      </div>
+
+      <p class="field-err" id="err" role="alert" hidden></p>
+
+      <p class="notice">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>الصفحة دي بتبني طلب الحجز وتبعته على واتساب. <b>الحجز مش مؤكد</b> لحد ما العيادة ترد عليك هناك.</span>
+      </p>
+    </section>
+
+    <footer class="foot">
+      <p id="footNote"></p>
+      <p class="foot-meta"><span id="footName"></span> · صفحة حجز إلكتروني · <span class="foot-dot">●</span> بتشتغل من غير تطبيق</p>
+    </footer>
+  </div>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-sum">
+    <span class="bar-ico" aria-hidden="true"><svg class="i"><use href="#i-cal"/></svg></span>
+    <span class="bar-text" aria-live="polite">
+      <b id="barTitle">اختار الخدمة</b>
+      <small id="barSub">خطوتين وتكون حجزت</small>
+    </span>
+  </div>
+  <a class="btn-wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">
+    <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>
+    <span id="sendLabel"><span class="lbl-long">ابعت الطلب على واتساب</span><span class="lbl-short">واتساب</span></span>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <p class="load-error">الصفحة محتاجة JavaScript. افتحها من متصفح حديث.</p>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
