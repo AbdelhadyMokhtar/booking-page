@@ -176,13 +176,8 @@
     lines.push("الاسم: " + (c.name || ""));
     lines.push("الموبايل: " + normalizePhone(c.phone));
     lines.push("");
-    lines.push("(الطلب اتبعت من صفحة الحجز — الحجز مؤكد بعد رد العيادة)");
+    lines.push("(الطلب من صفحة الحجز — الحجز مؤكد بعد رد العيادة)");
     return lines.join("\n");
-  }
-
-  function waLink(phone, text) {
-    var digits = String(phone == null ? "" : phone).replace(/\D/g, "");
-    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
   }
 
   var Core = {
@@ -192,7 +187,7 @@
     fmtDuration: fmtDuration, fmtMoney: fmtMoney,
     normalizePhone: normalizePhone, validPhone: validPhone, validName: validName,
     normSchedule: normSchedule, blocksFor: blocksFor, slotsFor: slotsFor,
-    dayInfo: dayInfo, buildDays: buildDays, bookingMessage: bookingMessage, waLink: waLink
+    dayInfo: dayInfo, buildDays: buildDays, bookingMessage: bookingMessage
   };
 
   root.BookingCore = Core;
